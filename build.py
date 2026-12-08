@@ -5,6 +5,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 CONTACT = json.loads((ROOT / "site-content.json").read_text(encoding="utf-8"))
+TAGLINE = "Intelligent Technology. Infinite Possibilities."
+BRAND_PILLARS = (
+    ("M", "Machine Learning"),
+    ("A", "Artificial Intelligence"),
+    ("A", "Automation"),
+    ("S", "Smart Solutions"),
+    ("R", "Research"),
+    ("G", "Global Growth"),
+)
 
 SERVICES = {
     "software-development": ("Software Development", "Build software around the way you work.", "From a new product to a system that has outgrown its original design, we help define, build and release software your team can maintain.", [
@@ -69,7 +78,8 @@ def link(slug, label, current=None, css=""):
 
 def brand_link(css):
     return f'''<a class="{css}" href="/" aria-label="MASG Technologies home">
-      <img src="/assets/masg-brand.webp" alt="" width="1672" height="941">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">MASG<span>TECHNOLOGIES</span></span>
     </a>'''
 
 
@@ -91,7 +101,7 @@ def footer(current):
     services = "".join(link(slug, data[0], current) for slug, data in SERVICES.items())
     return f'''<footer class="site-footer"><div class="container">
   <div class="footer-main">
-    <div>{brand_link("brand")}<p>Innovating. Empowering Business.</p></div>
+    <div>{brand_link("brand")}<p>{TAGLINE}</p></div>
     <div class="footer-links"><h2>Services</h2>{services}</div>
     <div class="footer-links"><h2>Company</h2>{link("about-us", "About Us", current)}{link("products-solutions", "Products & Solutions", current)}{link("careers", "Careers", current)}{link("contact-us", "Contact Us", current)}</div>
   </div>
@@ -104,8 +114,10 @@ def document(slug, title, description, content):
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">
-  <meta name="theme-color" content="#061727">
-  <link rel="icon" href="/assets/masg-brand.webp" type="image/webp">
+  <meta name="theme-color" content="#090f20">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="MASG Technologies">
+  <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">
+  <link rel="icon" href="/assets/masg-icon.png" type="image/png">
   <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 </head><body>
 {nav(slug)}
@@ -128,26 +140,26 @@ def home():
         "Move workloads with a plan and make software delivery more reliable.",
         "Clarify priorities, assess your systems and turn decisions into a delivery roadmap.",
     ]
-    icons = ("⌘", "✳", "☁", "◇")
+    icons = ("code", "network", "cloud", "consulting")
     cards = "".join(f'''<a class="service-card" href="{url(slug)}">
-      <span class="service-icon" aria-hidden="true">{icon}</span>
+      <span class="service-icon icon-{icon}" aria-hidden="true"><i></i><i></i><i></i></span>
       <h3>{escape(data[0])}</h3><p>{escape(description)}</p><span class="card-link">Explore service</span>
     </a>''' for (slug, data), description, icon in zip(SERVICES.items(), descriptions, icons))
     return f'''<section class="hero">
+    <img class="hero-image" src="/assets/neural-circuits.webp" alt="" fetchpriority="high">
     <div class="container hero-inner"><div class="hero-content">
-      <p class="eyebrow"><span></span> Engineering &amp; technology consulting</p>
-      <h1>Innovating.<br><em>Empowering business.</em></h1>
-      <p class="hero-lead">Build better software, simplify everyday work and modernize the systems your business relies on.</p>
-      <div class="actions">{link("contact-us", "Discuss your project", css="button")}<a class="button outline" href="#capabilities">Explore services</a></div>
-    </div>
-    <img class="hero-image" src="/assets/masg-brand.webp" alt="MASG Technologies logo" width="1672" height="941" fetchpriority="high"></div>
+      <p class="eyebrow"><span></span> MASG AI</p>
+      <h1>Intelligent Technology.<br><em>Infinite Possibilities.</em></h1>
+      <p class="hero-lead">We build software, automate workflows and modernize the cloud systems your business relies on.</p>
+      <div class="actions"><a class="button" href="#capabilities">Explore our services</a>{link("contact-us", "Discuss your project", css="button outline")}</div>
+    </div></div>
   </section>
   <section class="section container" id="capabilities">
-    <div class="section-heading"><p class="eyebrow">Our capabilities</p><h2>Technology that works for your business.</h2><p>Bring in the expertise you need, from the first architecture decision to a release your team can support.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Our capabilities</p><h2>From strategy to software.</h2></div><p>Bring in the expertise you need, from the first architecture decision to a release your team can support.</p></div>
     <div class="service-grid">{cards}</div>
   </section>
   <section class="approach"><div class="section container approach-grid">
-    <div><p class="eyebrow">How we work</p><h2>Start with a real problem.</h2><p>Define what needs to improve, agree on what success looks like and build in steps your team can validate.</p>{link("about-us", "Get to know MASG Technologies", css="text-link")}</div>
+    <div><p class="eyebrow">How we work</p><h2>Start with a real problem.</h2><p>Define what needs to improve, agree on what success looks like and build in steps your team can validate.</p>{link("about-us", "About MASG Technologies", css="text-link")}</div>
     <div class="approach-steps"><div><h3>Understand the work</h3><p>Map the workflow, identify constraints and define the outcome with the people who own it.</p></div><div><h3>Deliver in stages</h3><p>Build in usable increments, test real scenarios and prepare your team to run what ships.</p></div><div>{link("products-solutions", "See example solutions", css="text-link")}</div></div>
   </div></section>{cta()}'''
 
@@ -155,7 +167,7 @@ def home():
 def email_address(key, label):
     address = CONTACT[key].strip()
     if not address:
-        return "<p>Email address pending.</p>"
+        return "<p>Email inquiries are currently unavailable.</p>"
     address = escape(address, quote=True)
     return f'<p><a class="text-link" href="mailto:{address}" aria-label="{label}">{address}</a></p>'
 
@@ -165,6 +177,12 @@ def standard_page(slug, content):
     grouped = "".join(f"<article><h2>{escape(name)}</h2><p>{escape(body)}</p></article>" for name, body in items)
     if items:
         grouped = f'<section class="section container detail-grid">{grouped}</section>'
+    if slug == "about-us":
+        pillars = "".join(f"<li><b>{letter}</b><span>{name}</span></li>" for letter, name in BRAND_PILLARS)
+        grouped = f'''<section class="brand-story"><div class="container section">
+          <p class="eyebrow">MASG AI</p><h2>What MAASRG stands for</h2>
+          <ul class="pillars">{pillars}</ul>
+        </div></section>{grouped}'''
     if slug == "contact-us":
         grouped = f'''<section class="section container detail-grid">
           <article><h2>Business inquiries</h2><p>For technology consulting, delivery and partnerships.</p>{email_address("business_email", "Email business inquiries")}</article>
@@ -176,6 +194,7 @@ def standard_page(slug, content):
     if slug == "privacy-policy":
         extra = f'<div class="container policy-contact">{link("contact-us", "Contact Us", css="text-link")}</div>'
     return f'''<section class="page-hero"><div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">{link("", "Home")}<span aria-hidden="true">/</span><span aria-current="page">{escape(title)}</span></nav>
       <p class="eyebrow">{escape(title)}</p><h1>{escape(headline)}</h1><p>{escape(description)}</p>
     </div></section>{grouped}{extra}'''
 
