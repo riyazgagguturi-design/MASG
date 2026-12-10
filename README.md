@@ -30,12 +30,16 @@ Use `deploy/oci/masg-next-location.conf` for the existing MASG Nginx virtual hos
 
 ### Configure workflow email
 
-Set the SMTP host, port, account, credential, and sender in `/etc/masg/production.env`. Set `CONTACT_NOTIFY_TO` and `CAREERS_NOTIFY_TO` to inboxes authorized to receive the submissions. The defaults leave both recipients empty. Enable the worker once the settings are ready:
+Set the SMTP host, port, account, sender, and authorized recipients in `/etc/masg/production.env`. For the MASG GoDaddy mailbox, enter its current password at the hidden prompt. The helper verifies SMTP sign-in over TLS and stores the password as a private Docker secret.
 
 ```bash
-sudo docker compose --env-file /etc/masg/production.env --profile notifications up -d notifications
-sudo docker compose --env-file /etc/masg/production.env logs notifications
+sudo python3 deploy/oci/set-godaddy-smtp.py
+sudo docker compose --env-file /etc/masg/production.env \
+  -f compose.yaml -f deploy/oci/mail.compose.yaml --profile notifications \
+  up -d --no-build notifications
 ```
+
+For local SMTP development, the worker can also read `SMTP_PASSWORD` directly from the ignored `.env.local` file.
 
 ### Manage job openings and review submissions
 
