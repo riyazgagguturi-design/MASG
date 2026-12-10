@@ -1,4 +1,4 @@
-import { CallToAction, PageHero, ServiceGrid } from "@/components/pages";
+import { CallToAction, PageHero, ServiceGrid } from "@/frontend/components/pages";
 
 export const metadata = { title: "Services", description: "Explore software development, AI and automation, cloud and DevOps, and IT consulting." };
 

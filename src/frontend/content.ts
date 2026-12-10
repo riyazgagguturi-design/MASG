@@ -1,4 +1,4 @@
-import content from "@/content/site.json";
+import content from "@/frontend/content/site.json";
 
 export type SitePage = {
   title: string;

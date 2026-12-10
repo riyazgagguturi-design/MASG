@@ -8,7 +8,7 @@ services:
       - |
         export SMTP_PASSWORD="$$(cat /run/secrets/godaddy_smtp_password)"
         test -n "$$SMTP_PASSWORD"
-        exec node scripts/notifications.mjs
+        exec node src/backend/notifications.mjs
 secrets:
   godaddy_smtp_password:
     file: /etc/masg/smtp-password

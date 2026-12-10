@@ -1,4 +1,4 @@
-import { database } from "@/lib/db";
+import { database } from "@/db";
 
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store" };

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import Brand from "@/components/brand";
-import Navigation from "@/components/navigation";
-import { companyLinks, href, services, tagline } from "@/lib/content";
+import Brand from "@/frontend/components/brand";
+import Navigation from "@/frontend/components/navigation";
+import { companyLinks, href, services, tagline } from "@/frontend/content";
 import "./globals.css";
 
 const description = "MASG Technologies provides software development, AI and automation, cloud and DevOps, and IT consulting.";

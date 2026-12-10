@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CallToAction, DetailGrid, PageHero } from "@/components/pages";
-import { pages, pillars, services } from "@/lib/content";
+import { CallToAction, DetailGrid, PageHero } from "@/frontend/components/pages";
+import { pages, pillars, services } from "@/frontend/content";
 
 const details = Object.fromEntries(Object.entries({ ...pages, ...services })
   .filter(([slug]) => slug !== "careers" && slug !== "contact-us"));

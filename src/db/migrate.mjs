@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 
-const directory = new URL("../db/migrations/", import.meta.url);
+const directory = new URL("./migrations/", import.meta.url);
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 const connection = await pool.connect();
 try {

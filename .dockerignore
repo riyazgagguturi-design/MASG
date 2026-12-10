@@ -6,3 +6,4 @@ dist
 build.py
 site-content.json
 .openai
+logs

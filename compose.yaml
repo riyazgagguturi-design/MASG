@@ -1,6 +1,13 @@
 name: masg-next
 
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-app: &app
+  logging: *logging
   image: masg-next:local
   build: .
 
@@ -12,6 +19,7 @@ x-db-env: &db-env
 
 services:
   db:
+    logging: *logging
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
@@ -30,7 +38,7 @@ services:
 
   migrate:
     <<: *app
-    command: ["node", "scripts/migrate.mjs"]
+    command: ["node", "src/db/migrate.mjs"]
     environment: *db-env
     depends_on:
       db:
@@ -42,8 +50,6 @@ services:
     environment:
       <<: *db-env
       SITE_URL: ${SITE_URL:?Set SITE_URL to the public site origin}
-      PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-}
-      PUBLIC_CAREERS_EMAIL: ${PUBLIC_CAREERS_EMAIL:-}
     ports:
       - "127.0.0.1:3100:3000"
     depends_on:
@@ -59,7 +65,7 @@ services:
     <<: *app
     profiles: ["notifications"]
     restart: unless-stopped
-    command: ["node", "scripts/notifications.mjs"]
+    command: ["node", "src/backend/notifications.mjs"]
     stop_grace_period: 30s
     environment:
       <<: *db-env

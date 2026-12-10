@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { database } from "./db";
+import { database } from "@/db";
 
 const uuid = z.uuid();
 const link = z.url({ protocol: /^https?$/ }).max(500);

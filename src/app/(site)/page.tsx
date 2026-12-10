@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CallToAction, ServiceGrid } from "@/components/pages";
+import { CallToAction, ServiceGrid } from "@/frontend/components/pages";
 
 export default function Home() {
   return <>

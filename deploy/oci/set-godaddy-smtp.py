@@ -9,7 +9,7 @@ import ssl
 import sys
 import tempfile
 
-MAILBOX = "careers@masg.in"
+MAILBOX = "support@masg.in"
 HOST = "smtpout.secureserver.net"
 PORT = 465
 TARGET = Path("/etc/masg/smtp-password")

@@ -2,6 +2,15 @@
 
 MASG uses Next.js App Router, TypeScript, CSS, and PostgreSQL. The application keeps the existing public page URLs and adds `/services/`, a contact form, and a careers application form. Careers lists job openings that are published in PostgreSQL.
 
+## Project structure
+
+- `src/app/(site)/` contains public Next.js pages and preserves their URLs.
+- `src/app/api/` contains the form and health endpoints. `src/backend/` contains submission processing and the SMTP worker.
+- `src/frontend/` contains shared UI components and site copy.
+- `src/db/` contains the PostgreSQL connection, migrations, and migration runner.
+- `deploy/oci/` contains the production scripts and Nginx and Compose configuration.
+- `logs/` documents how to read production logs.
+
 ## Local development
 
 Install Node 24 LTS and start a PostgreSQL database. Copy `.env.example` to `.env.local`, set the database URL and site URL, and run the following commands.
@@ -30,7 +39,7 @@ Use `deploy/oci/masg-next-location.conf` for the existing MASG Nginx virtual hos
 
 ### Configure workflow email
 
-Set the SMTP host, port, account, sender, and authorized recipients in `/etc/masg/production.env`. For the MASG GoDaddy mailbox, enter its current password at the hidden prompt. The helper verifies SMTP sign-in over TLS and stores the password as a private Docker secret.
+Set the SMTP host, port, sender and recipients in `/etc/masg/production.env`. MASG uses `smtpout.secureserver.net:465` with `support@masg.in` as its sender. Leave `SMTP_PASSWORD` blank in that file. Enter the current mailbox password at the hidden prompt when setting up or rotating the secret. The helper verifies SMTP sign-in over TLS and saves the password to the private Docker secret mounted only by the worker. Contact and Careers use the website forms.
 
 ```bash
 sudo python3 deploy/oci/set-godaddy-smtp.py

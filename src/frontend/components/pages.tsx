@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { href, services, type SitePage } from "@/lib/content";
+import { href, services, type SitePage } from "@/frontend/content";
 
 const serviceDetails = [
   ["code", "Build applications, APIs and integrations that fit the way your business operates."],

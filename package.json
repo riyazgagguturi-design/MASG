@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "mail:work": "node --env-file-if-exists=.env.local scripts/notifications.mjs"
+    "db:migrate": "node --env-file-if-exists=.env.local src/db/migrate.mjs",
+    "mail:work": "node --env-file-if-exists=.env.local src/backend/notifications.mjs"
   },
   "engines": {
     "node": ">=22.16"

@@ -1,7 +1,7 @@
-import { DetailGrid, PageHero } from "@/components/pages";
-import SubmissionForm from "@/components/submission-form";
-import { pages } from "@/lib/content";
-import { publishedJobs } from "@/lib/db";
+import { DetailGrid, PageHero } from "@/frontend/components/pages";
+import SubmissionForm from "@/frontend/components/submission-form";
+import { pages } from "@/frontend/content";
+import { publishedJobs } from "@/db";
 
 const page = pages.careers;
 export const metadata = { title: page.title, description: page.description };
@@ -9,7 +9,6 @@ export const dynamic = "force-dynamic";
 
 export default async function Careers() {
   const jobs = await publishedJobs().catch(() => null);
-  const email = process.env.PUBLIC_CAREERS_EMAIL;
   return <>
     <PageHero page={page}/>
     <DetailGrid items={page.items}/>
@@ -25,7 +24,6 @@ export default async function Careers() {
     <section className="container section form-layout">
       <div className="form-intro"><h2>Apply to MASG</h2>
         <p>Select an open role or tell us what kind of work you’re interested in.</p>
-        {email && <p><a className="text-link" href={`mailto:${email}`}>{email}</a></p>}
       </div>
       <SubmissionForm kind="application" jobs={jobs?.map(({ id, title }) => ({ id, title }))}/>
     </section>
