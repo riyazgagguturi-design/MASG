@@ -1,2 +1,58 @@
-# MASG
-MAASRG full form: - M – Machine Learning - A – Artificial Intelligence - A – Automation - S – Smart Solutions - R – Research - G – Global Growth New tagline: Intelligent Technology. Infinite Possibilities. AI neural network, digital circuits and a modern corporate wordmark.  Recommended company branding: - Company name: 
+# MASG Technologies
+
+MASG uses Next.js App Router, TypeScript, CSS, and PostgreSQL. The application keeps the existing public page URLs and adds `/services/`, a contact form, and a careers application form. Careers lists job openings that are published in PostgreSQL.
+
+## Local development
+
+Install Node 24 LTS and start a PostgreSQL database. Copy `.env.example` to `.env.local`, set the database URL and site URL, and run the following commands.
+
+```bash
+npm ci
+npm run db:migrate
+npm run dev
+```
+
+The API saves each valid submission and its notification in one database transaction. The client reuses its request ID when retrying. The notification worker sends pending mail and backs off on failures. Submissions remain available in PostgreSQL while SMTP is offline or unconfigured.
+
+## OCI production
+
+Run the Docker Compose project from the MASG source checkout on the OCI host. The following commands generate a root-readable environment file once, build the app, apply the database migrations, and start the web process on local port 3100.
+
+```bash
+sudo bash deploy/oci/bootstrap-env.sh
+sudo docker compose --env-file /etc/masg/production.env up -d --build --wait
+curl -fsS http://127.0.0.1:3100/api/health/
+```
+
+The bootstrap initializes production database credentials on the host. Keep `/etc/masg/production.env` outside the checkout, owned by root with mode 600. PostgreSQL has a named data volume and no public port. The app uses its own database role. The checked-in `.env.production.example` lists the available settings.
+
+Use `deploy/oci/masg-next-location.conf` for the existing MASG Nginx virtual host. Keep the existing TLS certificate and www redirect, then validate with `sudo nginx -t` before reloading. Keep Cloudflare in Full (strict) mode and keep form APIs outside any cache-everything rule. The legacy static files in `dist/` are retained for the existing Sites deployment and rollback.
+
+### Configure workflow email
+
+Set the SMTP host, port, account, credential, and sender in `/etc/masg/production.env`. Set `CONTACT_NOTIFY_TO` and `CAREERS_NOTIFY_TO` to inboxes authorized to receive the submissions. The defaults leave both recipients empty. Enable the worker once the settings are ready:
+
+```bash
+sudo docker compose --env-file /etc/masg/production.env --profile notifications up -d notifications
+sudo docker compose --env-file /etc/masg/production.env logs notifications
+```
+
+### Manage job openings and review submissions
+
+Use the private database connection on OCI. To open a PostgreSQL session:
+
+```bash
+sudo docker compose --env-file /etc/masg/production.env exec db psql -U postgres -d masg
+```
+
+An opening appears on Careers when `is_published` is true. For example:
+
+```sql
+INSERT INTO job_openings (title, location, employment_type, description, is_published, published_at)
+VALUES ('Role title', 'Location', 'Employment type', 'Role description', true, now());
+
+SELECT id, subject, created_at FROM contact_inquiries ORDER BY created_at DESC;
+SELECT id, opening_id, created_at FROM job_applications ORDER BY created_at DESC;
+```
+
+Update an opening to `is_published = false` to close it. To back up the database before a release, run `pg_dump` through the database service and write its output to storage with restricted access.

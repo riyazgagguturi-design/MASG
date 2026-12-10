@@ -1,0 +1,8 @@
+.git
+node_modules
+.next
+.env*
+dist
+build.py
+site-content.json
+.openai

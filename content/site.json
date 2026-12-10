@@ -1,0 +1,210 @@
+{
+  "tagline": "Intelligent Technology. Infinite Possibilities.",
+  "brand_pillars": [
+    [
+      "M",
+      "Machine Learning"
+    ],
+    [
+      "A",
+      "Artificial Intelligence"
+    ],
+    [
+      "A",
+      "Automation"
+    ],
+    [
+      "S",
+      "Smart Solutions"
+    ],
+    [
+      "R",
+      "Research"
+    ],
+    [
+      "G",
+      "Global Growth"
+    ]
+  ],
+  "services": {
+    "software-development": {
+      "title": "Software Development",
+      "headline": "Build software around the way you work.",
+      "description": "From a new product to a system that has outgrown its original design, we help define, build and release software your team can maintain.",
+      "items": [
+        [
+          "Product engineering",
+          "Design and build web applications, internal tools and customer portals, beginning with the workflows people use most."
+        ],
+        [
+          "APIs and integration",
+          "Connect systems with documented interfaces and clear ownership for the data exchanged between them."
+        ],
+        [
+          "Application modernization",
+          "Assess where an existing application slows delivery and plan incremental changes with testing and rollback in mind."
+        ]
+      ]
+    },
+    "ai-automation": {
+      "title": "AI & Automation",
+      "headline": "Make routine work easier to run.",
+      "description": "Identify repetitive work, establish a baseline and test whether automation or AI genuinely improves the process.",
+      "items": [
+        [
+          "Workflow automation",
+          "Map approvals, handoffs and exceptions before connecting tools or automating repetitive steps."
+        ],
+        [
+          "AI assistants",
+          "Explore assistants for internal knowledge, document review and task support with human review where decisions matter."
+        ],
+        [
+          "Data and evaluation",
+          "Check data quality, define success criteria and evaluate the system against representative examples before rollout."
+        ]
+      ]
+    },
+    "cloud-devops": {
+      "title": "Cloud & DevOps",
+      "headline": "Make releases routine.",
+      "description": "Plan cloud adoption and build delivery practices that help teams release frequently, diagnose issues quickly and recover safely.",
+      "items": [
+        [
+          "Cloud readiness and migration",
+          "Inventory workloads and dependencies, then sequence migration around business risk and recovery needs."
+        ],
+        [
+          "Release engineering",
+          "Set up versioned infrastructure and delivery pipelines with automated checks and repeatable deployments."
+        ],
+        [
+          "Reliability and operations",
+          "Define service health signals, monitor the systems that matter and document how to respond when they fail."
+        ]
+      ]
+    },
+    "it-consulting": {
+      "title": "IT Consulting",
+      "headline": "Turn technology decisions into a delivery plan.",
+      "description": "Get clarity on systems, priorities and tradeoffs before committing your team to a major technology change.",
+      "items": [
+        [
+          "Technology roadmaps",
+          "Compare options based on dependencies, cost and the skills needed to operate the resulting system."
+        ],
+        [
+          "Architecture reviews",
+          "Identify design constraints, integration gaps and reliability risks that can affect delivery."
+        ],
+        [
+          "Delivery planning",
+          "Break an initiative into milestones, define which teams own each decision and identify early ways to measure progress."
+        ]
+      ]
+    }
+  },
+  "pages": {
+    "about-us": {
+      "title": "About Us",
+      "headline": "Technology built around your business.",
+      "description": "MASG Technologies brings software development, AI and automation, cloud engineering and IT consulting into one delivery practice.",
+      "items": [
+        [
+          "Start with the people doing the work",
+          "The best starting point is a conversation with the users, operators and owners who know the problem firsthand."
+        ],
+        [
+          "Make tradeoffs visible",
+          "We favor clear scopes, shared priorities and practical decisions that teams can revisit as they learn."
+        ],
+        [
+          "Plan for the handover",
+          "Documentation, operational ownership and maintainability should be part of the work from the beginning."
+        ]
+      ]
+    },
+    "products-solutions": {
+      "title": "Products & Solutions",
+      "headline": "Solve the workflow first.",
+      "description": "Explore example solution patterns we can scope around your systems and priorities.",
+      "items": [
+        [
+          "Customer and partner portals",
+          "Give customers or partners one place to submit requests, access records and track progress."
+        ],
+        [
+          "Operations dashboards",
+          "Bring essential metrics and exceptions into one view, with a clear source for each number."
+        ],
+        [
+          "Document workflows",
+          "Route forms and documents through intake, review and follow-up, with a person handling sensitive or ambiguous cases."
+        ]
+      ]
+    },
+    "careers": {
+      "title": "Careers",
+      "headline": "Build systems people can rely on.",
+      "description": "Explore work across software engineering, automation, cloud delivery and technology consulting.",
+      "items": [
+        [
+          "Engineering and delivery",
+          "Relevant backgrounds include web and backend engineering, platform engineering, testing, data and workflow design."
+        ],
+        [
+          "Introduce yourself",
+          "Tell us what you build, the kind of work you want to do and where we can see a relevant example. Please keep sensitive personal documents out of an initial message."
+        ]
+      ]
+    },
+    "contact-us": {
+      "title": "Contact Us",
+      "headline": "Tell us what you want to improve.",
+      "description": "For a project conversation, share the workflow or system involved, the outcome you need, and any timing or implementation constraints.",
+      "items": []
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "headline": "How this website handles information.",
+      "description": "This notice describes the public MASG Technologies website and how information may be handled when you visit or choose to get in touch.",
+      "items": [
+        [
+          "Visiting the site",
+          "The website does not ask you to create an account or enter payment details. Hosting providers may process technical information such as IP addresses and request logs to deliver and protect the website."
+        ],
+        [
+          "Contact and careers forms",
+          "When you submit a form, we store your contact details and the information you provide so we can respond to your inquiry or review your application. Authorized team members may receive a notification. Please share only what is necessary."
+        ],
+        [
+          "When you email us",
+          "If you choose to email an address listed on this website, the receiving mailbox can access the address, message and attachments you send. We use those details to review and respond to your inquiry. Please share only what is necessary."
+        ],
+        [
+          "Questions about privacy",
+          "Use the business inquiry details on the Contact Us page to ask about your message or request a correction or deletion."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Terms",
+      "headline": "Terms of website use.",
+      "description": "These terms apply when you browse the public MASG Technologies website.",
+      "items": [
+        [
+          "Website information",
+          "Service descriptions are general information. Scope, fees, timelines and obligations for any engagement are agreed separately in writing."
+        ],
+        [
+          "Acceptable use",
+          "Use the website lawfully and respect its availability and the privacy of other people."
+        ],
+        [
+          "Names and materials",
+          "The MASG Technologies name and logo identify this website. Other names or materials, where present, may belong to their respective owners."
+        ]
+      ]
+    }
+  }
+}

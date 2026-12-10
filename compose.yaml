@@ -1,0 +1,78 @@
+name: masg-next
+
+x-app: &app
+  image: masg-next:local
+  build: .
+
+x-db-env: &db-env
+  PGHOST: db
+  PGDATABASE: masg
+  PGUSER: masg
+  PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the production environment file}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: masg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in the production environment file}
+      MASG_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the production environment file}
+    volumes:
+      - masg-postgres:/var/lib/postgresql/data
+      - ./deploy/oci/init-database.sh:/docker-entrypoint-initdb.d/10-masg.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masg -d masg -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    <<: *app
+    command: ["node", "scripts/migrate.mjs"]
+    environment: *db-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+      SITE_URL: ${SITE_URL:?Set SITE_URL to the public site origin}
+      PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-}
+      PUBLIC_CAREERS_EMAIL: ${PUBLIC_CAREERS_EMAIL:-}
+    ports:
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/').then(r=>{if(!r.ok)process.exitCode=1},()=>{process.exitCode=1})"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  notifications:
+    <<: *app
+    profiles: ["notifications"]
+    restart: unless-stopped
+    command: ["node", "scripts/notifications.mjs"]
+    stop_grace_period: 30s
+    environment:
+      <<: *db-env
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      CONTACT_NOTIFY_TO: ${CONTACT_NOTIFY_TO:-}
+      CAREERS_NOTIFY_TO: ${CAREERS_NOTIFY_TO:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  masg-postgres:
