@@ -22,8 +22,6 @@ trap 'rm -f -- "$temporary"' EXIT
     printf 'SITE_URL=https://masg.in\n'
     printf 'POSTGRES_PASSWORD=%s\n' "$password"
     printf 'POSTGRES_ADMIN_PASSWORD=%s\n' "$admin_password"
-    printf 'SMTP_HOST=smtpout.secureserver.net\nSMTP_PORT=465\nSMTP_USER=\nSMTP_PASSWORD=\nSMTP_FROM=\n'
-    printf 'CONTACT_NOTIFY_TO=\nCAREERS_NOTIFY_TO=\n'
 } > "$temporary"
 ln -- "$temporary" "$env_file"
 printf 'Created private environment file %s\n' "$env_file"

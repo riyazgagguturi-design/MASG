@@ -17,7 +17,6 @@ COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build --chown=node:node /app/next.config.mjs /app/tsconfig.json ./
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/src/db ./src/db
-COPY --from=build --chown=node:node /app/src/backend/notifications.mjs ./src/backend/notifications.mjs
 USER node
 EXPOSE 3000
 CMD ["npm", "run", "start", "--", "--hostname", "0.0.0.0"]

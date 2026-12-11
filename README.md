@@ -5,7 +5,7 @@ MASG uses Next.js App Router, TypeScript, CSS, and PostgreSQL. The application k
 ## Project structure
 
 - `src/app/(site)/` contains public Next.js pages and preserves their URLs.
-- `src/app/api/` contains the form and health endpoints. `src/backend/` contains submission processing and the SMTP worker.
+- `src/app/api/` contains the form and health endpoints. `src/backend/` processes form submissions.
 - `src/frontend/` contains shared UI components and site copy.
 - `src/db/` contains the PostgreSQL connection, migrations, and migration runner.
 - `deploy/oci/` contains the production scripts and Nginx and Compose configuration.
@@ -21,7 +21,7 @@ npm run db:migrate
 npm run dev
 ```
 
-The API saves each valid submission and its notification in one database transaction. The client reuses its request ID when retrying. The notification worker sends pending mail and backs off on failures. Submissions remain available in PostgreSQL while SMTP is offline or unconfigured.
+The API saves each valid Contact or Careers submission in PostgreSQL. The client reuses its request ID when retrying. The team can use GoDaddy Webmail for regular email and query PostgreSQL to review website submissions.
 
 ## OCI production
 
@@ -36,19 +36,6 @@ curl -fsS http://127.0.0.1:3100/api/health/
 The bootstrap initializes production database credentials on the host. Keep `/etc/masg/production.env` outside the checkout, owned by root with mode 600. PostgreSQL has a named data volume and no public port. The app uses its own database role. The checked-in `.env.production.example` lists the available settings.
 
 Use `deploy/oci/masg-next-location.conf` for the existing MASG Nginx virtual host. Keep the existing TLS certificate and www redirect, then validate with `sudo nginx -t` before reloading. Keep Cloudflare in Full (strict) mode and keep form APIs outside any cache-everything rule. The legacy static files in `dist/` are retained for the existing Sites deployment and rollback.
-
-### Configure workflow email
-
-Set the SMTP host, port, sender and recipients in `/etc/masg/production.env`. MASG uses `smtpout.secureserver.net:465` with `support@masg.in` as its sender. Leave `SMTP_PASSWORD` blank in that file. Enter the current mailbox password at the hidden prompt when setting up or rotating the secret. The helper verifies SMTP sign-in over TLS and saves the password to the private Docker secret mounted only by the worker. Contact and Careers use the website forms.
-
-```bash
-sudo python3 deploy/oci/set-godaddy-smtp.py
-sudo docker compose --env-file /etc/masg/production.env \
-  -f compose.yaml -f deploy/oci/mail.compose.yaml --profile notifications \
-  up -d --no-build notifications
-```
-
-For local SMTP development, the worker can also read `SMTP_PASSWORD` directly from the ignored `.env.local` file.
 
 ### Manage job openings and review submissions
 

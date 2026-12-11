@@ -61,24 +61,5 @@ services:
       timeout: 5s
       retries: 6
 
-  notifications:
-    <<: *app
-    profiles: ["notifications"]
-    restart: unless-stopped
-    command: ["node", "src/backend/notifications.mjs"]
-    stop_grace_period: 30s
-    environment:
-      <<: *db-env
-      SMTP_HOST: ${SMTP_HOST:-}
-      SMTP_PORT: ${SMTP_PORT:-465}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM: ${SMTP_FROM:-}
-      CONTACT_NOTIFY_TO: ${CONTACT_NOTIFY_TO:-}
-      CAREERS_NOTIFY_TO: ${CAREERS_NOTIFY_TO:-}
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-
 volumes:
   masg-postgres:

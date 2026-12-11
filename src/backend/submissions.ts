@@ -80,23 +80,18 @@ export async function submit(request: Request, kind: Kind) {
 
       if ("organization" in data) {
         await db.query(`
-          WITH submitted AS (
-            INSERT INTO contact_inquiries (id, name, email, organization, subject, message)
-            VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (id) DO NOTHING RETURNING id
-          )
-          INSERT INTO mail_notifications (contact_id) SELECT id FROM submitted
+          INSERT INTO contact_inquiries (id, name, email, organization, subject, message)
+          VALUES ($1, $2, $3, $4, $5, $6)
+          ON CONFLICT (id) DO NOTHING
         `, [data.id, data.name, data.email, data.organization || null, data.subject, data.message]);
       } else {
         const saved = await db.query(`
-          WITH submitted AS (
-            INSERT INTO job_applications (id, name, email, opening_id, profile_url, message)
-            SELECT $1, $2, $3, $4::uuid, $5, $6
-            WHERE $4::uuid IS NULL OR EXISTS (
-              SELECT 1 FROM job_openings WHERE id = $4 AND is_published IS TRUE
-            )
-            ON CONFLICT (id) DO NOTHING RETURNING id
+          INSERT INTO job_applications (id, name, email, opening_id, profile_url, message)
+          SELECT $1, $2, $3, $4::uuid, $5, $6
+          WHERE $4::uuid IS NULL OR EXISTS (
+            SELECT 1 FROM job_openings WHERE id = $4 AND is_published IS TRUE
           )
-          INSERT INTO mail_notifications (application_id) SELECT id FROM submitted
+          ON CONFLICT (id) DO NOTHING
         `, [data.id, data.name, data.email, data.jobId || null, data.profileUrl || null, data.message]);
         if (!saved.rowCount && data.jobId) {
           const exists = await db.query("SELECT 1 FROM job_applications WHERE id = $1", [data.id]);
